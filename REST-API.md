@@ -216,14 +216,18 @@ If the input cannot be processed (eg. because the input document has an invalid 
 | odin            | text/xml                  | text and entities in [ODIN](http://www.ontogene.org/odin) XML |
 | odin_custom     | text/xml                  | text and entities in [ODIN](http://www.ontogene.org/odin) XML, with customisable CSS |
 
-Accepted options (given as URL parameters):
+Accepted options (given as URL parameters):  
+The options only affect the listed input/output formats.
 
 | option         | values        | `source` | `in_fmt` | `out_fmt` | description |
 | -------------- | ------------- | -------- | -------- | --------- | ----------- |
-| include-mesh   | true, false   | pubmed   | pxml, pxml.gz |      | include the MeSH list, as a separate section |
+| include-mesh   | true, false   | pubmed   | pxml, pxml.gz |      | include the MeSH descriptor names as a separate section |
+| mesh-as-entities | true, false | pubmed   | pxml, pxml.gz |      | load the MeSH descriptors as annotations |
 | single-section | true, false   | pubmed   | txt, pxml, pxml.gz | | conflate all sections into one section |
 | sentence-split | true, false   |          | txt      |           | rely on given sentence splitting, one sentence per line |
 | field-names    | *JSON object* |          | bioc     | xml, bioc, bioc_json | a mapping of field names, eg. `{"original_id": "CID"}`, used for renaming fields in the output and when importing annotations from BioC input |
 | include-header | true, false   |          |          | tsv       | print a header with column titles |
 | sentence-level | true, false   |          |          | bioc, bioc_json | anchor text at passage (default) or sentence level? |
 | bioc-meta      | *JSON object* |          |          | bioc, bioc_json | collection-level metadata (keys different from "source", "date", and "key" are put into \<infon\> elements) |
+| byte-offsets-in | true, false  |          | bioc, bioc_json |    | interpret given offsets in bytes, not codepoints |
+| byte-offsets-out | true, false |          |          | bioc, bioc_json | measure offsets in bytes, not codepoints |
