@@ -27,10 +27,10 @@ See also [the documentation of the public REST API](rest-service).
 The server's host (IP) and port can be specified through the command-line options `-i`/`--host` and `-p`/`--port`, respectively.
 The `-d`/`--debug` flag activates showing debugging information in the served responses.
 
-Through the `-s`/`--settings` option, settings files can be specified (as described [here](cmds/run#settings-files)).
-Parameters can be overridden individually through the `-c`/`--config` option, which takes a key/value pair as arguments and can be repeated (described [here](cmds/run#comand-line-arguments)).
+Through the `-s`/`--settings` option, settings files can be specified (as described [here](run#settings-files)).
+Parameters can be overridden individually through the `-c`/`--config` option, which takes a key/value pair as arguments and can be repeated (described [here](run#comand-line-arguments)).
 
 Please note that the shortcut options (like `-p`/`--postfilter`) are not available for the `serve` command; all parameters must be specified in settings files or through the `-c`/`--config` meta-option.
 
 Also note that it doesn't make much sense to specify input/output parameters on server start-up, since loading and exporting is handled by the API's methods based on incoming requests.
-Instead, it is useful to configure [termlist](cmds/run#termlist-parameters) and postfiltering parameters.
+Instead, it is useful to configure [termlist](run#termlist-parameters) and postfiltering parameters.

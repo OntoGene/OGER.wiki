@@ -25,5 +25,5 @@ This is given if the parent directory of the `oger` directory is the working dir
 
 Detailed documentation exists for the following commands:
 
-* [`oger run`](cmds/run)
-* [`oger serve`](cmds/serve)
+* [`oger run`](run)
+* [`oger serve`](serve)
