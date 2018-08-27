@@ -3,9 +3,9 @@
 [→ jump to the parameter list](#parameter-index)  
 [→ jump to the examples](#command-line-call-examples)
 
->>>
-OGER Version: 1.1
->>>
+>
+> OGER Version: 1.1
+>
 
 OGER's `run` command is designed for running a biomedical NER job on a predefined set of documents.
 
@@ -80,10 +80,10 @@ oger run ... -e tsv bioc ...
 ```
 (The quotes are dropped here because `-e` takes multiple arguments.)
 
->>>
-**Note:**
-The command-line interface includes some "vanilla" options that cannot be used in the settings file, such as `-v` and `-q`, which increment/decrement the logging level, instead of setting the `log-level` parameter to an absolute value.
->>>
+>
+> **Note:**
+> The command-line interface includes some "vanilla" options that cannot be used in the settings file, such as `-v` and `-q`, which increment/decrement the logging level, instead of setting the `log-level` parameter to an absolute value.
+>
 
 [N2]: . "To see a list of these parameters, run `oger run -h`."
 [N3]: . "In some constellations, it might be mistaken for an argument to another option (eg. `-s`). To be safe, specify `pointers` either as the very first argument, or as the last one after a `--` separator."
@@ -167,11 +167,11 @@ However, it is still required that each termlist has a unique number (as defined
 
 ## Parameter index
 
->>>
-**Note:**
-If a parameter has a direct command-line option, only the short version is shown (eg. `-i`).
-The long version can be obtained by adding a `--` prefix to the parameter name (eg. `--input-directory`).
->>>
+>
+> **Note:**
+> If a parameter has a direct command-line option, only the short version is shown (eg. `-i`).
+> The long version can be obtained by adding a `--` prefix to the parameter name (eg. `--input-directory`).
+>
 
 
 ### Input parameters
@@ -197,11 +197,11 @@ The long version can be obtained by adding a `--` prefix to the parameter name (
 
 ### Termlist parameters
 
->>>
-**Note:**
-In a settings file, these parameters must be listed in a separate section titled "Termlist" or "Termlist1" etc.
-From the command line, the parameter names need to be prefixed with `termlist-`, `termlist1-` etc., eg. `-c termlist-path ./terms.tsv`.
->>>
+>
+> **Note:**
+> In a settings file, these parameters must be listed in a separate section titled "Termlist" or "Termlist1" etc.
+> From the command line, the parameter names need to be prefixed with `termlist-`, `termlist1-` etc., eg. `-c termlist-path ./terms.tsv`.
+>
 
 | Name             | Value                          | Default        | Description |
 | ---------------- | ------------------------------ | -------------- | ----------- |
@@ -256,12 +256,12 @@ Both `-v` and `-q` can be repeated for further lowering/raising.
 
 
 ## Command-line call examples
->>>
-**Note:**
-The following examples focus on specific subsets of parameters.
-Many of the examples are incomplete and won't run as such without additional parameters.
-In particular, an explicit value for `output-directory` and for the termlist's `path` is always required.
->>>
+>
+> **Note:**
+> The following examples focus on specific subsets of parameters.
+> Many of the examples are incomplete and won't run as such without additional parameters.
+> In particular, an explicit value for `output-directory` and for the termlist's `path` is always required.
+>
 
 Run verbosely with project settings, using 4 workers:
 ```sh

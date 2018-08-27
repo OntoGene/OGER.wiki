@@ -8,4 +8,4 @@ Documentation of OGER commands:
 * [`serve` command](serve)
 
 Public web service:
-* [RESTful service](rest-service)
+* [RESTful service](REST-API)
