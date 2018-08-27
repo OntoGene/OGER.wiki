@@ -13,8 +13,9 @@ The process is highly configurable on many different levels.
 This is a guide about where and how to specify which parameters.
 
 ## Settings files
-Almost all parameters can be specified in settings files.[^1]
-[^1]: The following command-line options cannot be set through settings files: `-h/--help`, `-V/--version`, `-s/--settings`, `-j/--parallel-workers`.
+Almost all parameters can be specified in settings files.[<sup>Note</sup>][N1]
+
+[N1]: . "The following command-line options cannot be set through settings files: `-h/--help`, `-V/--version`, `-s/--settings`, `-j/--parallel-workers`."
 
 The files are written in .ini format.
 The .ini format allows specifying configurations as key-value pairs organised into sections.
@@ -59,8 +60,8 @@ For parameters that are boolean flags, the values `true`/`false` or `1`/`0` are 
 When invoking OGER's `run` command, one or more settings files can be specified through the `-s`/`--settings` option.
 However, using settings files is not strictly necessary, since all parameters can be specified as options in a command-line call.
 
-A number of important parameters have an option of the form `--parameter-name` along with a short form, eg. `-i`/`--input-directory`.[^2]
-As a special case, the `pointers` parameter is specified as a positional (unnamed) argument.[^3]
+A number of important parameters have an option of the form `--parameter-name` along with a short form, eg. `-i`/`--input-directory`.[<sup>Note</sup>][N2]
+As a special case, the `pointers` parameter is specified as a positional (unnamed) argument.[<sup>Note</sup>][N3]
 
 The `-c`/`--config` option provides a way to specify any parameter from the command line.
 It always takes exactly two arguments: the parameter name (key), and its value.
@@ -84,8 +85,8 @@ oger run ... -e tsv bioc ...
 The command-line interface includes some "vanilla" options that cannot be used in the settings file, such as `-v` and `-q`, which increment/decrement the logging level, instead of setting the `log-level` parameter to an absolute value.
 >>>
 
-[^2]: To see a list of these parameters, run `oger run -h`.
-[^3]: In some constellations, it might be mistaken for an argument to another option (eg. `-s`). To be safe, specify `pointers` either as the very first argument, or as the last one after a `--` separator.
+[N2]: . "To see a list of these parameters, run `oger run -h`."
+[N3]: . "In some constellations, it might be mistaken for an argument to another option (eg. `-s`). To be safe, specify `pointers` either as the very first argument, or as the last one after a `--` separator."
 
 
 ## Parameter precedence
@@ -134,7 +135,7 @@ Allowed `pointer-type` values are `id` and `glob`.
   Depending on the `article-format`, the IDs are used either to formulate a fetch request, or to construct a path to the document file (see `fn-format-in`).
 - `glob`: Documents are identified by expanding a wildcard expression.
   The value of `pointers` is interpreted as a Unix-style wildcard pattern (aka "glob expression"), which defaults to `*`, ie. match all (be sure to escape/quote properly, to avoid premature expansion by the executing shell).
-  The pattern is applied to the value of the `input-directory` parameter.[^4]
+  The pattern is applied to the value of the `input-directory` parameter.[<sup>Note</sup>][N4]
 
 ### Parameter `iter-mode`
 The `iter-mode` parameter (short CLI option `-m`) controls if documents are processed individually or as a collection.
@@ -149,7 +150,7 @@ It takes one of two values: `document` or `collection`.
     The name of the collection is the name of the subdirectory.
     If there are no subdirectories, all articles are interpreted as belonging to a single collection named "unknown".
 
-[^4]: As a special case, if `pointer-type` is `glob` and `pointers` is "-", a list of file names is read from STDIN. These file names are used instead of wildcard matching.
+[N4]: . 'As a special case, if `pointer-type` is `glob` and `pointers` is "-", a list of file names is read from STDIN. These file names are used instead of wildcard matching.'
 
 
 ## Config modules
