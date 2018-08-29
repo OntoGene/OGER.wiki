@@ -224,4 +224,3 @@ Accepted options (given as URL parameters):
 | include-header | true, false   |          |          | tsv       | print a header with column titles |
 | sentence-level | true, false   |          |          | bioc, bioc_json | anchor text at passage (default) or sentence level? |
 | bioc-meta      | *JSON object* |          |          | bioc, bioc_json | collection-level metadata (keys different from "source", "date", and "key" are put into \<infon\> elements) |
-| byte-offsets   | sentence, passage, annotation | | bioc | bioc, bioc_json | Compute all offsets wrt. the bytes of UTF-8 encoded text, rather than counting codepoints. The value specifies from where the offsets shall be recomputed, ie. whether or not to use anchors at passage, sentence, and/or annotation level given through the (BioC) input documents. The value can be any combination of the three accepted anchor levels. |
