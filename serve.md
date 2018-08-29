@@ -1,8 +1,8 @@
 # OGER command: `serve`
 
->>>
-OGER Version: 1.0
->>>
+>
+> OGER Version: 1.0
+>
 
 
 Start a server with a simple RESTful API like so:
