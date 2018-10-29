@@ -190,6 +190,7 @@ However, it is still required that each termlist has a unique number (as defined
 | single-section    |     | *bool*                      | false      | conflate all sections into one section (pxml, pxml.gz, pubmed, and txt only) |
 | sentence-split    |     | *bool*                      | false      | rely on given sentence splitting, one sentence per line (txt only) |
 | efetch-max-ids    |     | *int*                       | 1000       | maximum number of IDs per request to the efetch API |
+| byte-offsets-in   |     | *bool*                      | false      | interpret all explicit offsets wrt. the bytes of UTF-8 encoded text, rather than counting codepoints; see also the [output option](#output-parameters) `byte-offsets-out` (bioc only) |
 
 \*Positional argument (no named option).
 
@@ -236,6 +237,7 @@ However, it is still required that each termlist has a unique number (as defined
 | include-header      |     | *bool*                | false      | print a header with column titles (tsv and text\_tsv only) |
 | sentence-level      |     | *bool*                | false      | BioC format: anchor text at passage (default) or sentence level? |
 | bioc-meta           |     | *JSON fragment*       | *empty*    | BioC format: collection-level metadata, given as a JSON object. Keys different from "source", "date", and "key" are put into \<infon\> elements. |
+| byte-offsets-out    |     | *bool*                | false      | BioC format: write all offsets wrt. the bytes of UTF-8 encoded text, rather than counting codepoints. See also the [input option](#input-parameters) `byte-offsets-in`. |
 | brat-bin-attributes |     | *list of field names* | *empty*    | Brat format: fields that go into attribute annotations, for boolean attributes (only present if true) |
 | brat-mv-attributes  |     | *list of field names* | *empty*    | same as above, for multi-valued attributes |
 
