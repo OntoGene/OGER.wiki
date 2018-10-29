@@ -144,8 +144,8 @@ It takes one of two values: `document` or `collection`.
 - `collection`: An output file is produced for each _collection_, ie. multiple articles.
   The whole collection is loaded into memory, and is available as such to the `postfilter` hook.  
   What is seen as a collection depends on the `article-format`:
-  * "bioc", "pxml.gz": Each input file corresponds to one collection.
-  * "pubmed", "pmc", "becalmabstracts", "becalmpatents": One single collection is produced for the whole run.
+  * "bioc", "pxml.gz", "pubtator", "txt\_json": Each input file corresponds to one collection.
+  * "pubmed", "pmc": One single collection is produced for the whole run.
   * all other formats: All files inside the same subdirectory (immediate children to `input-directory`) belong to the same collection.
     The name of the collection is the name of the subdirectory.
     If there are no subdirectories, all articles are interpreted as belonging to a single collection named "unknown".
@@ -181,8 +181,8 @@ However, it is still required that each termlist has a unique number (as defined
 | pointer-type      | -t  | id, glob                    | id         | how to interpret `pointers` |
 | pointers          |  *  | *wildcard or list of IDs*   | *empty*    | pointers to selected input files/documents |
 | iter-mode         | -m  | document, collection        | document   | process and output one or many documents at a time |
-| article-format    | -f  | bioc, nxml, pxml, pxml.gz, txt, pubmed, pmc, becalmabstracts, becalmpatents | pxml | input format and/or source |
-| fallback-format   | -b  | pubmed, pmc, becalmabstracts, becalmpatents | *none* | secondary input format for documents that couldn't be loaded (for ID-based pointers only) |
+| article-format    | -f  | bioc, nxml, pxml, pxml.gz, txt, txt\_json, pubmed, pmc, pubtator | pxml | input format and/or source |
+| fallback-format   | -b  | pubmed, pmc                 | *none*     | secondary input format for documents that couldn't be loaded (for ID-based pointers only) |
 | ignore-load-errors|     | *bool*                      | false      | continue even if something goes wrong during loading (issue a warning instead of raising an exception) |
 | input-directory   | -i  | *path*                      | *none*     | the location to which the `pointers` wildcard expression or the `fn-format-in` string is relative |
 | fn-format-in      |     | *format string*             | {id}.{ext} | Programmatically construct an input file name (only used with ID-based pointers). The format string must use new-style formatting syntax (`{...}`), and it may contain subdirectories. The `id` field is interpolated to each item given in the `pointers` list, while the `ext` field uses the name of the `article-format` (eg. "pxml"). As a special case, a custom [format conversion type](https://docs.python.org/3/library/string.html#format-string-syntax) `!p` can be used for the `id` field to produce a zero-padded, 8-digit wide version of the ID. This is useful to specify the 4-digit prefix subdirectories as used in the [OG Medline archive](ogar), eg: `{id!p:.4}/{id}.pxml` |
@@ -233,7 +233,7 @@ However, it is still required that each termlist has a unique number (as defined
 | ------------------- | --- | --------------------- | ---------- | ----------- |
 | output-directory    | -o  | *path*                | *none*     | write output files to this directory |
 | fn-format-out       |     | *format string*       | {id}.{ext} | Construct a file name from the ID and format-related extension (eg. "xml" for BioC output). Additional fields are "fmt" (name of the output format, eg "bioc") and "base" (extension-less base name of the input file). Unlike `fn-format-in`, this parameter is used in all `iter-mode`s. |
-| export-format       | -e  | tsv, text\_tsv, xml,  text\_xml, bioc, odin, brat, becalm\_tsv, becalm\_json | tsv | output format(s) (accepts a space-separated list) |
+| export-format       | -e  | tsv, text\_tsv, xml, text\_xml, bioc\_xml, bioc\_json, odin, brat, pubtator, pubanno\_json, becalm\_tsv, becalm\_json | tsv | output format(s) (accepts a space-separated list) |
 | include-header      |     | *bool*                | false      | print a header with column titles (tsv and text\_tsv only) |
 | sentence-level      |     | *bool*                | false      | BioC format: anchor text at passage (default) or sentence level? |
 | bioc-meta           |     | *JSON fragment*       | *empty*    | BioC format: collection-level metadata, given as a JSON object. Keys different from "source", "date", and "key" are put into \<infon\> elements. |
