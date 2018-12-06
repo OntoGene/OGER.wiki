@@ -210,10 +210,10 @@ However, it is still required that each termlist has a unique number (as defined
 | skip-header      | *bool*                         | false          | Is the first line a column header that should be skipped? |
 | cache            | *path*                         | same as `path` | Location of the cached termlists (pickle files). |
 | force-reload     | *bool*                         | false          | Force loading the terms from TSV, even if a cached pickle exists. |
-| term-token       | *regexp*                       | <code>\d+&#x7C;[\^\W\d\_]+</code> | Regular expression defining a token, as used in the ER process. If `abbrev-detection` is true, the default is <code>\d+&#x7C;[\^\W\d\_]+&#x7C;[()]</code>. |
+| term-token       | *regexp*                       | <code>\d+&#x7C;[\^\W\d\_]+</code> | Regular expression defining a token, as used in the ER process. If `abbrev-detection` is true, the default is <code>\d+&#x7C;[\^\W\d\_]+&#x7C;[()]</code>. See [here](term-matching#tokenization) for more information. |
 | abbrev-detection | *bool*                         | false          | Enable local abbreviation detection (document-wise memory). |
-| normalize        | lowercase, greektranslit, stem<i>[-ARG]</i>, unicode<i>[-ARG]</i>, mask<i>[-REPL-TARGET]</i> | lowercase | Normalization for term lookup. This can be a blank-separated list of multiple methods, which are applied sequentially. Some methods take optional arguments followed by a dash; for "stem", this can be "lancaster" (default) or "porter"; for "unicode", there is "NFKC" (default), "NFKD", "NFC", and "NFD"; for "mask", the first argument is the replacement string, followed by a path to a list of target tokens. |
-| stopwords        | *path*                         | *none*         | Path to a list of stopwords (ie. terms that are excluded from normalisation). |
+| normalize        | lowercase, greektranslit, stem<i>[-ARG]</i>, unicode<i>[-ARG]</i>, mask<i>[-REPL-TARGET]</i> | lowercase | See [here](term-matching#normalization). |
+| stopwords        | *path*                         | *none*         | Path to a list of stopwords (ie. terms that are excluded from normalisation). See [here](term-matching#stopwords) for more information. |
 
 
 ### Processing parameters

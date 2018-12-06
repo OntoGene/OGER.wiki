@@ -9,3 +9,6 @@ Documentation of OGER commands:
 
 Public web service:
 * [RESTful service](REST-API)
+
+Description of the dictionary-lookup algorithm:
+* [Term matching](term-matching)
