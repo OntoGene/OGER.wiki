@@ -43,6 +43,15 @@ Through the termlist parameter `normalize`, any ordered combination of the follo
     - Any other value is interpreted as a path/URL to a text file which lists all target tokens (one per line). Please note that the tokens of this list are not preprocessed by OGER in any way, so the user needs to take care that they match preceding normalization steps.
     The defaults for REPL and TARGET are "0" and "digits", respectively.
 
+Typically, multiply normalization operations are applied in series.
+The commands can be specified as a space-separated list or as a JSON array.
+From the command-line, escaping will be needed.
+Bash example:
+
+```sh
+-c termlist-normalize '["unicode-NFKC", "lowercase", "greektranslit", "mask-STOP-/path/to/stopwords.txt"]'
+```
+
 [1]: https://tartarus.org/martin/PorterStemmer/
 [2]: https://doi.org/10.1145/101306.101310
 [3]: https://en.wikipedia.org/wiki/Unicode_normalization
