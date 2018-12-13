@@ -224,7 +224,7 @@ However, it is still required that each termlist has a unique number (as defined
 | field-names        |     | *JSON object*                          | *none*                 | A mapping of field names, eg. `{"original_id": "CID"}`. This mapping is used for renaming fields in the output (eg. BioC, XML) and when importing annotations from BioC input. |
 | postfilter         | -p  | *path*, *path:identifier*              | *none*                 | Hook for postprocessing an article or collection. See [here](postprocessing) for more information. |
 | sentence-tokenizer |     | PunktSentenceTokenizer                 | PunktSentenceTokenizer | Sentence splitter imported from NLTK. |
-| word-tokenizer     |     | WordPunctTokenizer, PunktWordTokenizer | WordPunctTokenizer     | Tokeniser used for token-based output formats, such as "text\_tsv". This is **not** used by the Entity Recogniser, which has its own tokenisation approach (see the `term-token` termlist parameter). |
+| word-tokenizer     |     | WordPunctTokenizer, PunktWordTokenizer | WordPunctTokenizer     | Tokeniser used for token-based output formats, such as "text\_tsv". This is **not** used by the Entity Recogniser, which has its own tokenisation approach (described [here](term-matching#tokenization)). |
 
 
 ### Output parameters
