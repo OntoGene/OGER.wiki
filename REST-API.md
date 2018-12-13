@@ -160,7 +160,7 @@ If `dict_id` refers to the default dictionary, HTTP status code 403 (Forbidden) 
 | URL      | `/upload/:in_fmt/:out_fmt[/:doc_id]` |
 | Method   | POST |
 | Payload  | text/plain _or_ text/xml _or_ application/gzip |
-| Params   | `dict=[hextoken]` _(optional)_, <code>postfilter=(longest_match&#x7C;disambiguate)</code> _(optional)_, _[format params...]_ |
+| Params   | `dict=[hextoken]` _(optional)_, <code>postfilter=(frequentFP&#x7C;longest_match&#x7C;disambiguate)</code> _(optional)_, _[format params...]_ |
 | Success  | 200 OK |
 | Response | text/xml _or_ application/json _or_ text/tab-separated-values |
 | Errors   | 400 Bad Request; 404 Not Found |
@@ -175,6 +175,7 @@ The optional URL parameter `dict` determines which dictionary to use for annotat
 If unspecified, the default dictionary is used.  
 If the URL parameter `postfilter` is present, the specified postfilter is applied to the document annotations.
 Multiple postfilters can be specified.
+The "frequentFP" postfilter removes common cases of false positives (spurious annotations).
 The "longest_match" postfilter removes entity mentions that are found inside the span of another entity of the same type.
 The "disambiguate" postfilter attempts at removing unlikely entities based on a neural-network model trained on the CRAFT corpus.
 
