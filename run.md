@@ -185,7 +185,7 @@ However, it is still required that each termlist has a unique number (as defined
 | fallback-format   | -b  | pubmed, pmc                 | *none*     | secondary input format for documents that couldn't be loaded (for ID-based pointers only) |
 | ignore-load-errors|     | *bool*                      | false      | continue even if something goes wrong during loading (issue a warning instead of raising an exception) |
 | input-directory   | -i  | *path*                      | *none*     | the location to which the `pointers` wildcard expression or the `fn-format-in` string is relative |
-| fn-format-in      |     | *format string*             | {id}.{ext} | Programmatically construct an input file name (only used with ID-based pointers). The format string must use new-style formatting syntax (`{...}`), and it may contain subdirectories. The `id` field is interpolated to each item given in the `pointers` list, while the `ext` field uses the name of the `article-format` (eg. "pxml"). As a special case, a custom [format conversion type](https://docs.python.org/3/library/string.html#format-string-syntax) `!p` can be used for the `id` field to produce a zero-padded, 8-digit wide version of the ID. This is useful to specify the 4-digit prefix subdirectories as used in the [OG Medline archive](ogar), eg: `{id!p:.4}/{id}.pxml` |
+| fn-format-in      |     | *format string*             | {id}.{ext} | programmatically construct an input path (see [here](path-templates) for more information) |
 | include-mesh      |     | *bool*                      | false      | include the MeSH list, as a separate section (pxml, pxml.gz, and pubmed only) |
 | single-section    |     | *bool*                      | false      | conflate all sections into one section (pxml, pxml.gz, pubmed, and txt only) |
 | sentence-split    |     | *bool*                      | false      | rely on given sentence splitting, one sentence per line (txt only) |
@@ -232,7 +232,7 @@ However, it is still required that each termlist has a unique number (as defined
 | Name                | CLI | Value                 | Default    | Description |
 | ------------------- | --- | --------------------- | ---------- | ----------- |
 | output-directory    | -o  | *path*                | *none*     | write output files to this directory |
-| fn-format-out       |     | *format string*       | {id}.{ext} | Construct a file name from the ID and format-related extension (eg. "xml" for BioC output). Additional fields are "fmt" (name of the output format, eg "bioc") and "base" (extension-less base name of the input file). Unlike `fn-format-in`, this parameter is used in all `iter-mode`s. |
+| fn-format-out       |     | *format string*       | {id}.{ext} | programmatically construct an output path from the ID or other fields (see [here](path-templates) for more information) |
 | export-format       | -e  | tsv, text\_tsv, xml, text\_xml, bioc\_xml, bioc\_json, odin, brat, pubtator, pubanno\_json, becalm\_tsv, becalm\_json | tsv | output format(s) (accepts a space-separated list) |
 | include-header      |     | *bool*                | false      | print a header with column titles (tsv and text\_tsv only) |
 | sentence-level      |     | *bool*                | false      | BioC format: anchor text at passage (default) or sentence level? |
