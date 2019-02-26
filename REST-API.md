@@ -200,6 +200,7 @@ If the input cannot be processed (eg. because the input document has an invalid 
 | -------------- | ---------------- | ----------- |
 | txt            | text/plain       | unstructured plain-text document |
 | bioc           | text/xml         | document or collection in [BioC](http://bioc.sourceforge.net/) XML |
+| bioc_json      | application/json | document or collection in [BioC JSON](https://github.com/ncbi-nlp/BioC-JSON) |
 | pxml           | text/xml         | abstract in PubMed's citation XML |
 | nxml           | text/xml         | article in PubMed Central's full-text XML |
 | pxml.gz        | application/gzip | compressed collection of abstracts in Medline's citation XML |
@@ -208,11 +209,12 @@ If the input cannot be processed (eg. because the input document has an invalid 
 | --------------- | ------------------------- | ----------- |
 | tsv             | text/tab-separated-values | entities in a tab-separated table |
 | xml             | text/xml                  | entities in a simple, self-explanatory XML format |
+| text_tsv        | text/tab-separated-values | text and entities in a tab-separated table |
 | bioc            | text/xml                  | text and entities in [BioC](http://bioc.sourceforge.net/) XML |
 | bioc_json       | application/json          | text and entities in [BioC JSON](https://github.com/ncbi-nlp/BioC-JSON) |
 | pubanno_json    | application/json          | text and entities in [PubAnnotator JSON](http://www.pubannotation.org/docs/annotation-format/) |
-| pubtator        | text/xml                  | text and entities in [PubTator format](https://www.ncbi.nlm.nih.gov/CBBresearch/Lu/Demo/PubTator/tutorial/index.html#ExportannotationinPubTator) (mixture of pipe- and tab-separated text) |
-| pubtator_fbk    | text/xml                  | a variant of the above, with slightly different entity attributes |
+| pubtator        | text/plain                | text and entities in [PubTator format](https://www.ncbi.nlm.nih.gov/CBBresearch/Lu/Demo/PubTator/tutorial/index.html#ExportannotationinPubTator) (mixture of pipe- and tab-separated text) |
+| pubtator_fbk    | text/plain                | a variant of the above, with slightly different entity attributes |
 | odin            | text/xml                  | text and entities in [ODIN](http://www.ontogene.org/odin) XML |
 | odin_custom     | text/xml                  | text and entities in [ODIN](http://www.ontogene.org/odin) XML, with customisable CSS |
 
