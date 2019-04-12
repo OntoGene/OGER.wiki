@@ -150,7 +150,7 @@ If `dict_id` refers to the default dictionary, HTTP status code 403 (Forbidden) 
 | -------- | ----- |
 | URL      | `/fetch/:source/:out_fmt/:doc_id` |
 | Method   | GET _or_ POST |
-| Params   | `dict=[hextoken]` _(optional)_, <code>postfilter=(longest_match&#x7C;disambiguate)</code> _(optional)_, _[format params...]_ |
+| Params   | `dict=[hextoken]` _(optional)_, <code>postfilter=(frequentFP&#x7C;longest_match&#x7C;disambiguate)</code> _(optional)_, _[format params...]_ |
 | Success  | 200 OK |
 | Response | text/xml _or_ application/json _or_ text/tab-separated-values |
 | Errors   | 400 Bad Request; 404 Not Found |
