@@ -24,7 +24,7 @@ OGER is run as a REST service on our institute server, using the following base 
 * Payload: Payload of a POST request. If the payload is a JSON snippet, make sure you specify its MIME type. For example, a POST request with the Unix utility `lwp-request` could look as follows:
 
     ```bash
-    echo '{"description": "Test vocabulary", "settings": {"termlist-path": "http://example.com/test/vocabulary.tsv"}' | POST -c application/json https://pub.cl.uzh.ch/projects/ontogene/oger/dict
+    echo '{"description": "Test vocabulary", "settings": {"termlist-path": "http://example.com/test/vocabulary.tsv"}}' | POST -c application/json https://pub.cl.uzh.ch/projects/ontogene/oger/dict
     ```
 
 
