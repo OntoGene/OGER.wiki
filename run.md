@@ -233,7 +233,7 @@ However, it is still required that each termlist has a unique number (as defined
 | ------------------- | --- | --------------------- | ---------- | ----------- |
 | output-directory    | -o  | *path*                | *none*     | write output files to this directory |
 | fn-format-out       |     | *format string*       | {id}.{ext} | programmatically construct an output path from the ID or other fields (see [here](path-templates) for more information) |
-| export-format       | -e  | tsv, text\_tsv, xml, text\_xml, bioc\_xml, bioc\_json, odin, brat, pubtator, pubanno\_json, becalm\_tsv, becalm\_json | tsv | output format(s) (accepts a space-separated list) |
+| export-format       | -e  | tsv, txt, text\_tsv, xml, text\_xml, bioc\_xml, bioc\_json, bionlp, bionlp.ann, brat, brat.ann, conll, pubtator, pubanno\_json, pubtator, pubtator\_fbk, europepmc, europepmc.zip, odin, becalm\_tsv, becalm\_json | tsv | output format(s) (accepts a space-separated list) |
 | include-header      |     | *bool*                | false      | print a header with column titles (tsv and text\_tsv only) |
 | sentence-level      |     | *bool*                | false      | BioC format: anchor text at passage (default) or sentence level? |
 | bioc-meta           |     | *JSON fragment*       | *empty*    | BioC format: collection-level metadata, given as a JSON object. Keys different from "source", "date", and "key" are put into \<infon\> elements. |
