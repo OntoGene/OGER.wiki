@@ -181,7 +181,7 @@ However, it is still required that each termlist has a unique number (as defined
 | pointer-type      | -t  | id, glob                    | id         | how to interpret `pointers` |
 | pointers          |  *  | *wildcard or list of IDs*   | *empty*    | pointers to selected input files/documents |
 | iter-mode         | -m  | document, collection        | document   | process and output one or many documents at a time |
-| article-format    | -f  | bioc, nxml, pxml, pxml.gz, txt, txt\_json, pubmed, pmc, pubtator | pxml | input format and/or source |
+| article-format    | -f  | txt, txt\_json, bioc\_xml, bioc\_json, conll, pubmed, pxml, pxml.gz, pmc, nxml, pubtator, pubtator_fbk, becalmabstracts, becalmpatents | pxml | input format and/or source |
 | fallback-format   | -b  | pubmed, pmc                 | *none*     | secondary input format for documents that couldn't be loaded (for ID-based pointers only) |
 | ignore-load-errors|     | *bool*                      | false      | continue even if something goes wrong during loading (issue a warning instead of raising an exception) |
 | input-directory   | -i  | *path*                      | *none*     | the location to which the `pointers` wildcard expression or the `fn-format-in` string is relative |
